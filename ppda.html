@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Copy Slips — 27</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#fff;color:#000;margin:18px}
+    .slip{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+    .label{width:80px;font-weight:600}
+    .btn{padding:6px 10px;border:1px solid #000;background:#f2f2f2;cursor:pointer;border-radius:5px}
+    .btn:active{transform:translateY(1px)}
+    .small{font-size:13px;color:#444}
+  </style>
+</head>
+<body>
+  <div id="list"></div>
+
+  <script>
+    // DATA: 27 slips, each with q1, q2, q3 as multi-line python code strings.
+    // Replace any sample code below with your real Python code.
+    const data = [
+      { q1: `t1 = (10, 20, 30)
+print(t1)
+
+t2 = (10, "hi", 3.5, True)
+print(t2)
+
+print(20 in t1)
+
+lst = [1, 2, 3]
+print(tuple(lst))
+
+print(t1[1:3])
+`,
+        q2: `from functools import reduce
+
+nums = [2, 3, 4, 5]
+product = reduce(lambda x, y: x * y, nums)
+print(product)
+
+nums2 = [10, 20, 30, 40]
+average = sum(nums2) / len(nums2)
+print(average)
+`,
+        q3: `import pandas as pd
+
+data = """Country,Age,Salary,Purchased
+France,44,72000,No
+Spain,27,48000,Yes
+Germany,30,54000,No
+Spain,38,61000,No
+Germany,40,,Yes
+France,35,58000,Yes
+Spain,,52000,No
+France,48,79000,Yes
+Germany,50,83000,No
+France,37,67000,Yes
+"""
+
+with open("Data.CSV", "w") as f:
+    f.write(data)
+
+df = pd.read_csv("Data.CSV")
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+df['Salary'] = pd.to_numeric(df['Salary'], errors='coerce')
+
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Salary'].fillna(df['Salary'].mean(), inplace=True)
+
+df['Purchased'] = df['Purchased'].map({'Yes': 1, 'No': 0})
+df = pd.get_dummies(df, columns=['Country'])
+
+print(df)
+df.to_csv("Data_preprocessed.csv", index=False)
+` },
+
+      { q1: `from functools import reduce
+n = 5
+d = {x: x*x for x in range(1, n+1)}
+print(d)
+sorted_by_key = dict(sorted(d.items()))
+print(sorted_by_key)
+vals = list(d.values())
+print(max(vals), min(vals))
+print(sum(vals))
+print(reduce(lambda a,b: a*b, vals))
+`,
+        q2: `from functools import reduce
+nums = [1,2,3,4]
+squares = list(map(lambda x: x*x, nums))
+sum_of_squares = reduce(lambda a,b: a+b, squares)
+print(squares)
+print(sum_of_squares)
+tuples = [(1,3),(2,1),(3,2)]
+sorted_by_second = sorted(tuples, key=lambda x: x[1])
+print(sorted_by_second)
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, Normalizer, Binarizer
+
+df = pd.read_csv(wine-quality.csv)
+
+scaler_minmax = MinMaxScaler()
+data_minmax = pd.DataFrame(scaler_minmax.fit_transform(df), columns=df.columns)
+
+scaler_std = StandardScaler()
+data_standard = pd.DataFrame(scaler_std.fit_transform(df), columns=df.columns)
+
+normalizer = Normalizer()
+data_normalized = pd.DataFrame(normalizer.fit_transform(df), columns=df.columns)
+
+binarizer = Binarizer(threshold=5.0)
+data_binarized = pd.DataFrame(binarizer.transform(df), columns=df.columns)
+
+print(data_minmax.head())
+print(data_standard.head())
+print(data_normalized.head())
+print(data_binarized.head())
+` },
+
+      { q1: `# Question 1
+lst = [1, 2, 3]
+try:
+    lst.push(4)
+except AttributeError as e:
+    print("AttributeError caught:", e)
+`,
+        q2: `# Question 2
+import re
+
+pattern = r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+text = """
+Contact us at info@example.com or support@sub.domain.co.uk.
+Invalid ones: user@@example, user@.com, @example.com
+Another: first.last+tag@gmail.com
+"""
+valid_emails = re.findall(pattern, text)
+print(valid_emails)
+`,
+        q3: `# Question 3
+import pandas as pd
+
+df = pd.read_csv(student_bucketing.csv)
+
+print(df.head(5))
+
+labels = ['Poor', 'Below_average', 'Average', 'Above_average', 'Excellent']
+df['marks_bucket'] = pd.cut(df['marks'], bins=5, labels=labels, include_lowest=True)
+
+print(df.head(10))
+` },
+
+      { q1: `# Question 1
+def factorial(n):
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    result = 1
+    for i in range(2, n+1):
+        result *= i
+    return result
+
+print(factorial(5))
+print(factorial(0))
+`,
+        q2: `# Question 2
+import numpy as np
+
+diag_vals = [2, 3, 4]
+D = np.diag(diag_vals)
+print(D)
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+C = A.dot(B)
+print(C)
+
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+dp = v1.dot(v2)
+print(dp)
+`,
+        q3: `# Question 3
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+data = """Country,Age,Salary,Purchased
+France,44,72000,No
+Spain,27,48000,Yes
+Germany,30,54000,No
+Spain,38,61000,No
+Germany,40,,Yes
+France,35,58000,Yes
+Spain,,52000,No
+France,48,79000,Yes
+Germany,50,83000,No
+France,37,67000,Yes
+"""
+
+with open("Data.CSV", "w") as f:
+    f.write(data)
+
+df = pd.read_csv("Data.CSV")
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+df['Salary'] = pd.to_numeric(df['Salary'], errors='coerce')
+
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Salary'].fillna(df['Salary'].mean(), inplace=True)
+
+le = LabelEncoder()
+df['Purchased'] = le.fit_transform(df['Purchased'])
+
+print(df)` },
+
+      { q1: `# Question 1
+def is_armstrong(n):
+    if n < 0:
+        return False
+    s = str(n)
+    power = len(s)
+    total = sum(int(d)**power for d in s)
+    return total == n
+
+print(is_armstrong(153))  # True
+print(is_armstrong(9474)) # True
+print(is_armstrong(123))  # False
+`,
+        q2: `# Question 2
+import numpy as np
+
+np.random.seed(0)
+arr = np.random.randint(0, 100, size=(3, 3))
+print(arr)
+print("Mean:", arr.mean())
+print("Median:", np.median(arr))
+print("Std Dev:", arr.std())
+`,
+        q3: `# Question 3
+import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['target'] = iris.target
+
+print(df.head(10))
+print(df.describe())
+print(df.dtypes)
+
+df.columns = [c.replace(' ', '_') for c in df.columns]
+print(df[['sepal_length_(cm)', 'sepal_width_(cm)']])
+
+df.to_csv("iris_modified.csv", index=False)
+` },
+
+      { q1: `# Question 1
+def is_perfect(n):
+    if n <= 1:
+        return False
+    s = 1
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            s += i
+            if i != n // i:
+                s += n // i
+        i += 1
+    return s == n
+
+print(is_perfect(6))
+print(is_perfect(28))
+print(is_perfect(12))
+`,
+        q2: `# Question 2
+temps_c = [0, 20, 37, 100]
+temps_f = list(map(lambda c: c * 9/5 + 32, temps_c))
+print(temps_f)
+
+strings = ["apple", "hi", "data science", ""]
+lengths = list(map(lambda s: len(s), strings))
+print(lengths)`,
+        q3: `# Question 3
+import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+filtered_sorted = df[df['sepal length (cm)'] > 5.0].sort_values(by='petal length (cm)')
+print(filtered_sorted.head())
+
+group_mean = df.groupby('species').mean()
+print(group_mean)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+df.to_csv("iris_modified.csv", index=False)
+print("exported iris_modified.csv")` },
+
+      { q1: `def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n % i == 0:
+            return False
+    return True
+
+print(is_prime(7))
+print(is_prime(15))
+`,
+        q2: `def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n % i == 0:
+            return False
+    return True
+
+for i in range(3, 1000):
+    if is_prime(i) and is_prime(i+2):
+        print((i, i+2))
+`,
+        q3: `import pandas as pd
+import matplotlib.pyplot as plt
+
+months = ['1','2','3','4','5','6','7','8']
+
+data = {
+    'Month': months,
+    'Face Cream':   [2500, 2630, 2140, 3400, 3600, 2760, 2980, 3700],
+    'Face Wash':    [1500, 1200, 1340, 1130, 1740, 1555, 1120, 1400],
+    'Toothpaste':   [5200, 5100, 4550, 5870, 4560, 4890, 4780, 5860],
+    'Bathing Soap': [9200, 6100, 9550, 8870, 7760, 7490, 8980, 9960],
+    'Shampoo':      [1200, 2100, 3550, 1870, 1560, 1890, 1780, 2860],
+    'Moisturizer':  [1500, 1200, 1340, 1130, 1740, 1555, 1120, 1400]
+}
+
+df = pd.DataFrame(data).set_index('Month')
+
+# 1. Pie chart: total sale for each product (year)
+totals = df.sum()
+plt.figure(figsize=(7,7))
+plt.pie(totals, labels=totals.index, autopct='%1.1f%%', startangle=140)
+plt.title('Total Sales per Product (Year)')
+plt.tight_layout()
+plt.show()
+
+# 2. Subplots: Bathing Soap and Face Wash across months
+fig, axes = plt.subplots(1, 2, figsize=(12,4))
+axes[0].plot(df.index, df['Bathing Soap'], marker='o')
+axes[0].set_title('Bathing Soap Sales')
+axes[0].set_xlabel('Month')
+axes[0].set_ylabel('Units')
+
+axes[1].plot(df.index, df['Face Wash'], marker='o')
+axes[1].set_title('Face Wash Sales')
+axes[1].set_xlabel('Month')
+axes[1].set_ylabel('Units')
+
+plt.tight_layout()
+plt.show()
+
+# 3. Stack plot: all product sales across months
+plt.figure(figsize=(10,6))
+products = ['Face Cream','Face Wash','Toothpaste','Bathing Soap','Shampoo','Moisturizer']
+plt.stackplot(df.index, [df[p] for p in products], labels=products)
+plt.legend(loc='upper left')
+plt.title('Stack Plot - Product Sales Over Months')
+plt.xlabel('Month')
+plt.ylabel('Units')
+plt.tight_layout()
+plt.show()
+` },
+
+      { q1: `def is_perfect(n):
+    if n <= 1:
+        return False
+    s = 1
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            s += i
+            if i != n // i:
+                s += n // i
+        i += 1
+    return s == n
+
+print(is_perfect(6))
+print(is_perfect(28))
+print(is_perfect(12))
+`,
+        q2: `temps_c = [0, 20, 37, 100]
+temps_f = list(map(lambda c: c * 9/5 + 32, temps_c))
+print(temps_f)
+
+strings = ["apple", "hi", "data science", ""]
+lengths = list(map(lambda s: len(s), strings))
+print(lengths)
+`,
+        q3: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+filtered_sorted = df[df['sepal length (cm)'] > 5.0].sort_values(by='petal length (cm)')
+print(filtered_sorted.head(10))
+
+group_mean = df.groupby('species').mean()
+print(group_mean)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+output_path = "/mnt/data/iris_modified.csv"
+df.to_csv(output_path, index=False)
+print("Exported to", output_path)
+` },
+
+      { q1: `# 1
+keys = ['a','b','c']
+values = [1,2,3]
+d1 = dict(zip(keys, values))
+print(d1)
+
+# 2
+tuples = [('x',10), ('y',20)]
+d2 = dict(tuples)
+print(d2)
+
+# 3
+orig = [1,2,3]
+copied = orig[:]   # or list(orig)
+print(copied)
+
+# 4
+words = ["apple","hi","data","science","ml"]
+n = 3
+longer = [w for w in words if len(w) > n]
+print(longer)
+
+# 5 remove duplicate values keeping first key
+d = {'a':1, 'b':2, 'c':1, 'd':3}
+seen = set()
+d_nodup = {}
+for k,v in d.items():
+    if v not in seen:
+        d_nodup[k] = v
+        seen.add(v)
+print(d_nodup)
+`,
+        q2: `import numpy as np
+
+diag_vals = [2,3,4]
+D = np.diag(diag_vals)
+print(D)
+
+A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+C = A @ B
+print(C)
+
+v1 = np.array([1,2,3])
+v2 = np.array([4,5,6])
+dp = v1.dot(v2)
+print(dp)
+`,
+        q3: `import pandas as pd
+
+df = pd.read_csv(csv)
+
+print(df.head(5))
+
+df['marks'] = pd.to_numeric(df['marks'], errors='coerce')
+labels = ['Poor','Below_average','Average','Above_average','Excellent']
+df['marks_bucket'] = pd.cut(df['marks'], bins=5, labels=labels, include_lowest=True)
+
+print(df.head(10))
+` },
+
+      { q1: `keyword = "python"
+
+with open("sample.txt", "r") as f:
+    lines = f.readlines()
+
+for line in lines:
+    if keyword.lower() in line.lower():
+        print(line.strip())
+
+freq = {}
+for line in lines:
+    for word in line.lower().split():
+        word = word.strip(".,!?;:-()[]{}\"'")
+        if word:
+            freq[word] = freq.get(word, 0) + 1
+
+print(freq)
+`,
+        q2: `import re
+
+text = """
+Call me at (123) 456-7890 or at 987-654-3210.
+Also this: (555) 111-2222
+"""
+
+pattern = r'\(\d{3}\)\s?\d{3}-\d{4}|\d{3}-\d{3}-\d{4}'
+matches = re.findall(pattern, text)
+print(matches)
+`,
+        q3: `try:
+    with open("myfile.txt", "r") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("File not found.")
+` },
+
+      { q1: `add = lambda a, b: a + b
+print(add(5, 7))
+
+even_odd = lambda n: "Even" if n % 2 == 0 else "Odd"
+print(even_odd(10))
+print(even_odd(7))
+`,
+        q2: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+group_means = df.groupby('species').mean()
+print(group_means)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+df.to_csv("iris_modified.csv", index=False)
+print("Exported iris_modified.csv")
+`,
+        q3: `import pandas as pd
+
+df = pd.read_csv(csv)
+
+print(df.head(5))
+
+df['marks'] = pd.to_numeric(df['marks'], errors='coerce')
+
+labels = ['Poor','Below_average','Average','Above_average','Excellent']
+df['marks_bucket'] = pd.cut(df['marks'], bins=5, labels=labels, include_lowest=True)
+
+print(df.head(10))
+` },
+
+      { q1: `t1 = (10, 20, 30)
+print(t1)
+
+t2 = (10, "hi", 3.5, True)
+print(t2)
+
+print(20 in t1)
+
+lst = [1, 2, 3, 4]
+print(tuple(lst))
+
+print(t1[1:3])
+`,
+        q2: `import shutil
+import os
+import re
+
+src = "source_folder"
+dst = "backup_folder"
+
+for f in os.listdir(src):
+    shutil.copy(os.path.join(src, f), dst)
+
+print("Backup complete")
+
+with open("input.c", "r") as f:
+    code = f.read()
+
+clean = re.sub(r'//.*?$|/\*.*?\*/', '', code, flags=re.DOTALL | re.MULTILINE)
+
+with open("output.c", "w") as f:
+    f.write(clean)
+
+print("Comments removed")
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, Normalizer
+
+df = pd.read_csv(csv)
+
+scaler_minmax = MinMaxScaler()
+data_minmax = pd.DataFrame(scaler_minmax.fit_transform(df), columns=df.columns)
+print(data_minmax.head())
+
+scaler_std = StandardScaler()
+data_standard = pd.DataFrame(scaler_std.fit_transform(df), columns=df.columns)
+print(data_standard.head())
+
+normalizer = Normalizer()
+data_normalized = pd.DataFrame(normalizer.fit_transform(df), columns=df.columns)
+print(data_normalized.head())
+` },
+
+      { q1: `import numpy as np
+
+arr = np.random.randint(1, 100, 10)
+print(arr)
+
+sorted_arr = np.sort(arr)
+print(sorted_arr)
+
+max_index = np.argmax(sorted_arr)
+print(max_index)
+`,
+        q2: `try:
+    with open("sample.txt", "r", encoding="utf-8") as f:
+        print(f.read())
+except UnicodeDecodeError:
+    print("Encoding error while reading the file.")
+`,
+        q3: `import pandas as pd
+
+url = "https://raw.githubusercontent.com/suneet10/DataPreprocessing/main/Data.csv"
+df = pd.read_csv(url)
+
+print(df.describe())
+print(df.shape)
+print(df.head(3))
+
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+df['Salary'] = pd.to_numeric(df['Salary'], errors='coerce')
+
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Salary'].fillna(df['Salary'].mean(), inplace=True)
+
+df_drop_cols = df.dropna(axis=1)
+print(df_drop_cols.head())
+
+df_drop_rows = df.dropna(axis=0)
+print(df_drop_rows.head())
+
+df_manual = df.copy()
+df_manual.fillna({'Age': 30, 'Salary': 50000, 'Purchased': 'No'}, inplace=True)
+print(df_manual.head())
+
+df_bfill = df.fillna(method='bfill')
+print(df_bfill.head())
+
+df_ffill = df.fillna(method='ffill')
+print(df_ffill.head())
+
+df_encoded = pd.get_dummies(df, columns=['Country'])
+print(df_encoded.head())
+` },
+
+      { q1: `def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+twin_primes = [(i, i+2) for i in range(3, 1000) if is_prime(i) and is_prime(i+2)]
+for pair in twin_primes:
+    print(pair)
+`,
+        q2: `import re
+
+text = """
+Sample IPs:
+IPv4: 192.168.0.1, 255.255.255.255, 256.100.50.0
+IPv6 full: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+IPv6 compressed: 2001:db8::1, ::1
+Bad: 1234:56789::abcd
+"""
+
+ipv4_re = r'\b(?:25[0-5]|2[0-4]\d|1?\d{1,2})(?:\.(?:25[0-5]|2[0-4]\d|1?\d{1,2})){3}\b'
+
+# A practical IPv6 regex that matches common full and compressed forms (not every exotic case)
+ipv6_re = (
+    r'\b(?:'
+    r'(?:[A-Fa-f0-9]{1,4}:){7}[A-Fa-f0-9]{1,4}'      
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,7}:'                           
+    r'|:(?::[A-Fa-f0-9]{1,4}){1,7}'                           
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,6}:[A-Fa-f0-9]{1,4}'            
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,5}(?::[A-Fa-f0-9]{1,4}){1,2}'
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,4}(?::[A-Fa-f0-9]{1,4}){1,3}'
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,3}(?::[A-Fa-f0-9]{1,4}){1,4}'
+    r'|(?:[A-Fa-f0-9]{1,4}:){1,2}(?::[A-Fa-f0-9]{1,4}){1,5}'
+    r')\b'
+)
+
+pattern = re.compile(f'({ipv4_re})|({ipv6_re})')
+
+matches = [m.group(0) for m in pattern.finditer(text)]
+print(matches)
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, Normalizer
+
+df = pd.read_csv(csv)
+
+scaler_minmax = MinMaxScaler()
+df_minmax = pd.DataFrame(scaler_minmax.fit_transform(df), columns=df.columns)
+
+scaler_std = StandardScaler()
+df_standard = pd.DataFrame(scaler_std.fit_transform(df), columns=df.columns)
+
+normalizer = Normalizer()
+df_normalized = pd.DataFrame(normalizer.fit_transform(df), columns=df.columns)
+
+print("MinMax (first 5 rows):")
+print(df_minmax.head())
+print("\nStandardized (first 5 rows):")
+print(df_standard.head())
+print("\nNormalized (first 5 rows):")
+print(df_normalized.head())
+` },
+
+      { q1: `import numpy as np
+
+arr = np.random.rand(10)
+sorted_arr = np.sort(arr)      
+max_index = np.argmax(sorted_arr)
+
+print("Original:", arr)
+print("Sorted:  ", sorted_arr)
+print("Index of max in sorted array:", max_index)
+`,
+        q2: `try:
+    with open("sample.txt", "r", encoding="utf-8") as f:
+        print(f.read())
+except UnicodeDecodeError:
+    print("UnicodeDecodeError: encoding issue while reading the file.")
+except FileNotFoundError:
+    print("FileNotFoundError: sample.txt not found.")
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+# local uploaded file path (from conversation history)
+dataset_path = "/mnt/data/54c21487-90bc-47e0-9761-c5a3fd67b14a.png"
+
+# fallback to raw GitHub CSV if reading local path as CSV fails
+fallback_url = "https://raw.githubusercontent.com/suneet10/DataPreprocessing/main/Data.csv"
+
+# try reading local path first, otherwise use fallback URL
+try:
+    df = pd.read_csv(dataset_path)
+except Exception:
+    df = pd.read_csv(fallback_url)
+
+# 1a) Describe the dataset
+print(df.describe(include='all'))
+
+# 1b) Shape
+print("Shape:", df.shape)
+
+# 1c) First 3 rows
+print(df.head(3))
+
+# Ensure Age and Salary numeric for missing-value ops
+df['Age'] = pd.to_numeric(df.get('Age'), errors='coerce')
+df['Salary'] = pd.to_numeric(df.get('Salary'), errors='coerce')
+
+# 2a) Replace missing values in Salary and Age with column mean
+df_mean_filled = df.copy()
+df_mean_filled['Age'].fillna(df_mean_filled['Age'].mean(), inplace=True)
+df_mean_filled['Salary'].fillna(df_mean_filled['Salary'].mean(), inplace=True)
+print("Mean-filled (Age, Salary):")
+print(df_mean_filled.head(3))
+
+# 2b) Remove columns that contain any missing values
+df_drop_cols = df.dropna(axis=1)
+print("After dropping columns with missing values:", df_drop_cols.columns.tolist())
+
+# 2c) Remove rows that contain any missing values
+df_drop_rows = df.dropna(axis=0)
+print("After dropping rows with missing values, shape:", df_drop_rows.shape)
+
+# 2d) Replace missing values manually (example values)
+df_manual = df.copy()
+manual_values = {}
+if 'Age' in df_manual.columns:
+    manual_values['Age'] = 30
+if 'Salary' in df_manual.columns:
+    manual_values['Salary'] = 50000
+if 'Purchased' in df_manual.columns:
+    manual_values['Purchased'] = 'No'
+df_manual.fillna(manual_values, inplace=True)
+print("Manually filled sample:")
+print(df_manual.head(3))
+
+# 2e) Replace missing values with bfill and ffill
+df_bfill = df.copy().fillna(method='bfill')
+df_ffill = df.copy().fillna(method='ffill')
+print("Bfill sample:")
+print(df_bfill.head(3))
+print("Ffill sample:")
+print(df_ffill.head(3))
+
+# 3) Apply Label Encoding on 'Purchased' column
+df_encoded = df.copy()
+if 'Purchased' in df_encoded.columns:
+    le = LabelEncoder()
+    df_encoded['Purchased'] = df_encoded['Purchased'].astype(str)
+    df_encoded['Purchased_encoded'] = le.fit_transform(df_encoded['Purchased'])
+    print("Label classes for 'Purchased':", list(le.classes_))
+    print(df_encoded[['Purchased','Purchased_encoded']].head(5))
+else:
+    print("'Purchased' column not found in dataset.")
+` },
+
+      { q1: `s1 = {1, 2, 3, 4}
+s2 = {3, 4, 5, 6}
+
+print(s1 - s2)          # difference
+print(s1.issubset(s2))  # subset check
+print(s1 & s2)          # intersection
+print(s1 | s2)          # union
+`,
+        q2: `nums = [10, -5, 3, -1, 20, -30]
+positive = list(filter(lambda x: x >= 0, nums))
+print(positive)
+
+names = ["Rohan", "Sam", "Jennifer", "Amit", "Priyanka"]
+filtered = list(filter(lambda x: len(x) > 5, names))
+print(filtered)
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+url = "https://raw.githubusercontent.com/suneet10/DataPreprocessing/main/Data.csv"
+df = pd.read_csv(url)
+
+print(df.describe(include='all'))
+print(df.shape)
+print(df.head(3))
+
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+df['Salary'] = pd.to_numeric(df['Salary'], errors='coerce')
+
+df_mean = df.copy()
+df_mean['Age'].fillna(df_mean['Age'].mean(), inplace=True)
+df_mean['Salary'].fillna(df_mean['Salary'].mean(), inplace=True)
+print(df_mean.head(3))
+
+df_drop_cols = df.dropna(axis=1)
+print(df_drop_cols.head())
+
+df_drop_rows = df.dropna(axis=0)
+print(df_drop_rows.head())
+
+df_manual = df.copy()
+df_manual.fillna({'Age': 30, 'Salary': 50000, 'Purchased': 'No'}, inplace=True)
+print(df_manual.head(3))
+
+df_encoded = df.copy()
+df_encoded['Purchased'] = df_encoded['Purchased'].astype(str)
+le = LabelEncoder()
+df_encoded['Purchased_label'] = le.fit_transform(df_encoded['Purchased'])
+print(df_encoded[['Purchased', 'Purchased_label']].head())
+` },
+
+      { q1: `keyword = "python"
+
+with open("sample.txt", "r") as f:
+    lines = f.readlines()
+
+for line in lines:
+    if keyword.lower() in line.lower():
+        print(line.strip())
+
+freq = {}
+for line in lines:
+    for word in line.lower().split():
+        word = word.strip(".,!?;:-()[]{}\"'")
+        if word:
+            freq[word] = freq.get(word, 0) + 1
+
+print(freq)
+`,
+        q2: `lst = [1, 2, 3]
+
+try:
+    lst.push(4)
+except AttributeError as e:
+    print("AttributeError caught:", e)
+`,
+        q3: `from functools import reduce
+
+nums = [1, 2, 3, 4]
+squares = list(map(lambda x: x*x, nums))
+sum_sq = reduce(lambda a, b: a + b, squares)
+print(squares)
+print(sum_sq)
+
+tuples = [(1, 4), (2, 1), (3, 2)]
+sorted_tuples = sorted(tuples, key=lambda x: x[1])
+print(sorted_tuples)
+` },
+
+      { q1: `import re
+
+pattern = r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+text = """
+Contact: alice@example.com, bad@.com, user.name+tag@sub.domain.co.uk
+Reach at: test_user-123@mail-server.org or notanemail@com
+"""
+
+emails = re.findall(pattern, text)
+print(emails)
+`,
+        q2: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+# 1 & 2: group by species, mean, add sepal_ratio
+group_mean = df.groupby('species').mean()
+print(group_mean)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+
+# 3: drop sepal_ratio and drop rows with missing values
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+# 4: fill missing values in petal length with column mean and convert species to categorical
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+# 5: rename columns (spaces -> underscores) and print sepal length & sepal width
+df.columns = [c.replace(' ', '_') for c in df.columns]
+print(df[['sepal_length_(cm)', 'sepal_width_(cm)']].head(10))
+
+# export
+df.to_csv("/mnt/data/iris_modified.csv", index=False)
+print("Exported to /mnt/data/iris_modified.csv")
+`,
+        q3: `import pandas as pd
+import os
+
+local_path = "/mnt/data/student_dataset.csv"   # local path (will fall back to GitHub if missing)
+fallback_url = "https://raw.githubusercontent.com/TrainingByPackt/Data-Science-with-Python/master/Chapter01/Data/Student_bucketing.csv"
+
+if os.path.exists(local_path):
+    df = pd.read_csv(local_path)
+else:
+    df = pd.read_csv(fallback_url)
+
+# a) describe
+print(df.describe(include='all'))
+
+# b) shape
+print("Shape:", df.shape)
+
+# c) first 5 rows
+print(df.head(5))
+
+# ensure marks numeric then discretize into 5 buckets with labels and show top 10 rows
+df['marks'] = pd.to_numeric(df.get('marks'), errors='coerce')
+labels = ['Poor', 'Below_average', 'Average', 'Above_average', 'Excellent']
+df['marks_bucket'] = pd.cut(df['marks'], bins=5, labels=labels, include_lowest=True)
+
+print(df.head(10))
+` },
+
+      { q1: `zhavla tula`,
+        q2: `# Slip 19 - Q2\n# pop from list\nl=[1,2,3]\nprint(l.pop())`,
+        q3: `# Slip 19 - Q3\n# enumerate start\nfor i,v in enumerate(['a','b'],1):\n    print(i,v)` },
+
+      { q1: `# 1 Add a key to a dictionary
+d = {'a': 1, 'b': 2}
+d['c'] = 3
+print("After adding:", d)
+
+# 2 Merge two dictionaries
+d1 = {'x': 10, 'y': 20}
+d2 = {'y': 99, 'z': 30}
+merged = {**d1, **d2}   # d2 values overwrite d1 on conflict
+print("Merged:", merged)
+
+# 3 Iterate over dictionary using for loops
+for key, value in merged.items():
+    print(key, value)
+
+# 4 Check whether a key exists
+print("Has key 'y'?", 'y' in merged)
+print("Has key 'q'?", 'q' in merged)
+
+# 5 Remove a key from a dictionary
+removed = merged.pop('y', None)   # returns value or None if not found
+print("Removed value:", removed)
+print("After removal:", merged)
+`,
+        q2: `import numpy as np
+from functools import reduce
+
+# diagonal matrix with specified diagonal values
+diag_vals = [2, 3, 4]
+D = np.diag(diag_vals)
+print("Diagonal matrix D:\n", D)
+
+# matrix multiplication on two 2D arrays
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+C = A @ B   # or np.dot(A, B)
+print("A:\n", A)
+print("B:\n", B)
+print("A @ B:\n", C)
+
+# dot product of two 1D arrays
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+dot = v1.dot(v2)
+print("Dot product v1 . v2:", dot)
+`,
+        q3: `import os
+import pandas as pd
+
+# local CSV path from conversation history (will be transformed if needed)
+csv_path = "/mnt/data/student_dataset.csv"
+
+# if file doesn't exist, create a small sample CSV so the code runs
+if not os.path.exists(csv_path):
+    sample = pd.DataFrame({
+        "RN": [1, 2, 3, 4, 5],
+        "Name": ["Asha", "Rohit", "Neha", "Vikram", "Priya"],
+        "Percentage": [85.5, 72.0, 91.2, 66.4, 78.9]
+    })
+    sample.to_csv(csv_path, index=False)
+
+# read and display contents in a formatted table
+df = pd.read_csv(csv_path)
+print("Contents of CSV:\n")
+try:
+    # try to use tabulate for pretty table if installed
+    from tabulate import tabulate
+    print(tabulate(df, headers="keys", tablefmt="psql", showindex=False))
+except Exception:
+    # fallback to pandas pretty print
+    print(df.to_string(index=False))
+
+# summary statistics and data types
+print("\nSummary statistics:\n", df.describe(include='all'))
+print("\nData types:\n", df.dtypes)
+` },
+
+      { q1: `from functools import reduce
+
+n = 5
+d = {x: x*x for x in range(1, n+1)}
+print("Dictionary:", d)
+
+sorted_d = dict(sorted(d.items()))
+print("Sorted by key:", sorted_d)
+
+vals = list(d.values())
+print("Max value:", max(vals))
+print("Min value:", min(vals))
+
+print("Sum of values:", sum(vals))
+product = reduce(lambda a, b: a * b, vals)
+print("Product of values:", product)
+`,
+        q2: `import numpy as np
+
+arr = np.random.randint(0, 100, size=(3, 3))
+print("Array:\n", arr)
+
+mean = arr.mean()
+median = np.median(arr)
+std = arr.std()
+
+print("Mean:", mean)
+print("Median:", median)
+print("Std Dev:", std)
+`,
+        q3: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+print(df.head(10))
+
+print(df.describe())
+
+print(df.dtypes)
+
+df.columns = [c.replace(' ', '_') for c in df.columns]
+print(df[['sepal_length_(cm)', 'sepal_width_(cm)']].head(10))
+
+out_path = "/mnt/data/iris_modified.csv"
+df.to_csv(out_path, index=False)
+print("Exported to", out_path)
+` },
+
+      { q1: `
+path = "sample.txt"
+
+with open(path, "r", encoding="utf-8") as f:
+    text = f.read()
+
+print("Contents:\n")
+print(text)
+
+lines = text.splitlines()
+num_lines = len(lines)
+words = []
+for line in lines:
+    words.extend(line.split())
+num_words = len(words)
+num_chars = len(text)
+
+print("\nLines:", num_lines)
+print("Words:", num_words)
+print("Characters:", num_chars)
+`,
+        q2: `import re
+
+s = "This   is   a    string    with   multiple     spaces."
+fixed = re.sub(r'\s{2,}', ' ', s)
+print(fixed)
+`,
+        q3: `import pandas as pd
+
+local_path = "path"
+fallback_url = "https://raw.githubusercontent.com/TrainingByPackt/Data-Science-with-Python/master/Chapter01/Data/Student_bucketing.csv"
+
+# attempt to read local_path as CSV, otherwise read the remote CSV
+try:
+    df = pd.read_csv(local_path)
+except Exception:
+    df = pd.read_csv(fallback_url)
+
+print(df.describe(include='all'))
+
+print("Shape:", df.shape)
+
+print(df.head(5))
+
+df['marks'] = pd.to_numeric(df.get('marks'), errors='coerce')
+
+labels = ['Poor', 'Below_average', 'Average', 'Above_average', 'Excellent']
+df['marks_bucket'] = pd.cut(df['marks'], bins=5, labels=labels, include_lowest=True)
+
+print(df.head(10))
+` },
+
+      { q1: `n = int(input("Enter number rows: "))
+for i in range(1, n+1):
+    print(" ".join(str(i) for _ in range(i)))
+`,
+        q2: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+group_means = df.groupby('species').mean()
+print(group_means)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+df.columns = [c.replace(' ', '_') for c in df.columns]
+print(df[['sepal_length_(cm)', 'sepal_width_(cm)']].head(10))
+
+df.to_csv("/mnt/data/iris_modified.csv", index=False)
+print("Exported to /mnt/data/iris_modified.csv")
+`,
+        q3: `import numpy as np
+
+size = (3, 4)
+a = np.random.rand(*size)
+b = np.random.rand(*size)
+
+print("A:\n", a)
+print("B:\n", b)
+print("A + B:\n", a + b)
+print("A - B:\n", a - b)
+print("A * B:\n", a * b)
+print("A / B:\n", a / b)
+` },
+
+      { q1: `n = int(input("Enter number of rows: "))
+
+for i in range(1, n+1):
+    for j in range(i):
+        print(chr(65 + j), end=" ")
+    print()
+`,
+        q2: `s1 = {1, 2, 3, 4}
+s2 = {3, 4, 5, 6}
+
+print(s1.symmetric_difference(s2))
+
+value = 3
+print(value in s1)
+
+print(s1.isdisjoint(s2))
+
+result = s1 - (s1 & s2)
+print(result)
+`,
+        q3: `import re
+import requests
+
+url = input("Enter webpage URL: ")
+r = requests.get(url)
+
+urls = re.findall(r'https?://[^\s"\'>]+', r.text)
+
+with open("urls.txt", "w") as f:
+    for u in urls:
+        f.write(u + "\n")
+
+print("Saved", len(urls), "URLs to urls.txt")
+` },
+
+      { q1: `import numpy as np
+
+arr3d = np.random.random((2, 3, 4))
+flat = arr3d.flatten()
+
+print("3D array:\n", arr3d)
+print("\nFlattened:\n", flat)
+`,
+        q2: `import pandas as pd
+import os
+
+uploaded_path = "png"
+
+csv_path = "student_dataset.csv"
+
+if not os.path.exists(csv_path):
+    df_sample = pd.DataFrame({
+        "RN": [1, 2, 3, 4, 5],
+        "Name": ["Asha", "Rohit", "Neha", "Vikram", "Priya"],
+        "Percentage": [85.5, 72.0, 91.2, 66.4, 78.9]
+    })
+    df_sample.to_csv(csv_path, index=False)
+
+df = pd.read_csv(csv_path)
+print(df.head(5))
+print("\nSummary statistics:\n", df.describe(include='all'))
+print("\nData types:\n", df.dtypes)
+`,
+        q3: `# A) Backup: copy files from one directory to another
+import shutil
+import os
+
+src_dir = "source_folder"
+dst_dir = "backup_folder"
+os.makedirs(dst_dir, exist_ok=True)
+
+for name in os.listdir(src_dir):
+    src_file = os.path.join(src_dir, name)
+    if os.path.isfile(src_file):
+        shutil.copy2(src_file, dst_dir)
+print("Backup complete.")
+
+# B) Remove all comments from a C file
+import re
+
+with open("input.c", "r", encoding="utf-8", errors="ignore") as f:
+    code = f.read()
+
+clean_code = re.sub(r'//.*?$|/\*.*?\*/', '', code, flags=re.DOTALL | re.MULTILINE)
+
+with open("output.c", "w", encoding="utf-8") as f:
+    f.write(clean_code)
+
+print("Comments removed and saved to output.c")
+` },
+
+      { q1: `
+evens = [i for i in range(1, 21) if i % 2 == 0]
+print(evens)
+print(sum(evens))
+
+m1 = int(input("Enter Test 1: "))
+m2 = int(input("Enter Test 2: "))
+m3 = int(input("Enter Test 3: "))
+
+marks = [m1, m2, m3]
+marks.remove(min(marks))
+
+best_average = sum(marks) / 2
+print(best_average)
+`,
+        q2: `import re
+
+text = """
+IPv4: 192.168.1.1, 255.255.255.255, 10.0.0.256
+IPv6: 2001:db8::1, ::1, 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+"""
+
+ipv4 = r'\b(?:25[0-5]|2[0-4]\d|1?\d{1,2})(?:\.(?:25[0-5]|2[0-4]\d|1?\d{1,2})){3}\b'
+
+ipv6 = (
+    r'\b(?:'
+    r'(?:[A-Fa-f0-9]{1,4}:){7}[A-Fa-f0-9]{1,4}|'
+    r'(?:[A-Fa-f0-9]{1,4}:){1,7}:|'
+    r':(?:[A-Fa-f0-9]{1,4}:){1,7}|'
+    r'(?:[A-Fa-f0-9]{1,4}:){1,6}:[A-Fa-f0-9]{1,4}'
+    r')\b'
+)
+
+pattern = re.compile(f'({ipv4})|({ipv6})')
+matches = [m.group(0) for m in pattern.finditer(text)]
+print(matches)
+`,
+        q3: `import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, Normalizer
+
+url = "http://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv"
+df = pd.read_csv(url, sep=';')
+
+scaler_minmax = MinMaxScaler()
+df_minmax = pd.DataFrame(scaler_minmax.fit_transform(df), columns=df.columns)
+print(df_minmax.head())
+
+scaler_std = StandardScaler()
+df_standard = pd.DataFrame(scaler_std.fit_transform(df), columns=df.columns)
+print(df_standard.head())
+
+normalizer = Normalizer()
+df_normalized = pd.DataFrame(normalizer.fit_transform(df), columns=df.columns)
+print(df_normalized.head())
+` },
+
+      { q1: `# 1
+a = 10
+b = 10.5
+c = 3 + 4j
+print(a, b, c)
+
+# 2
+import math
+num = 49
+print(math.sqrt(num))
+
+# 3
+length = 10
+width = 5
+area_rect = length * width
+print(area_rect)
+
+# 4
+side = 6
+area_sq = side * side
+perimeter_sq = 4 * side
+print(area_sq, perimeter_sq)
+`,
+        q2: `import pandas as pd
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = iris.target_names[iris.target]
+
+group_mean = df.groupby('species').mean()
+print(group_mean)
+
+df['sepal_ratio'] = df['sepal length (cm)'] / df['sepal width (cm)']
+
+df.drop(columns=['sepal_ratio'], inplace=True)
+df.dropna(inplace=True)
+
+df['petal length (cm)'].fillna(df['petal length (cm)'].mean(), inplace=True)
+df['species'] = df['species'].astype('category')
+
+df.columns = [c.replace(" ", "_") for c in df.columns]
+print(df[['sepal_length_(cm)', 'sepal_width_(cm)']])
+`,
+        q3: `import numpy as np
+
+a = np.random.randint(1, 10, 5)
+b = np.random.randint(1, 10, 5)
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+`}
+    ];
+
+    const list = document.getElementById('list');
+
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position = 'fixed'; t.style.right = '14px'; t.style.bottom = '14px';
+      t.style.padding = '8px 10px'; t.style.background = '#222'; t.style.color = '#fff'; t.style.borderRadius = '6px';
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(),1000);
+    }
+
+    async function copyText(text){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+          showToast('Copied');
+        } else {
+          const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); ta.remove(); showToast('Copied');
+        }
+      }catch(e){
+        alert('Copy failed');
+      }
+    }
+
+    data.forEach((slip,idx)=>{
+      const i = idx+1;
+      const row = document.createElement('div'); row.className='slip';
+      const label = document.createElement('div'); label.className='label'; label.textContent = `Slip ${i}`;
+
+      const b1 = document.createElement('button'); b1.className='btn'; b1.textContent='Q1'; b1.onclick=()=>copyText(slip.q1);
+      const b2 = document.createElement('button'); b2.className='btn'; b2.textContent='Q2'; b2.onclick=()=>copyText(slip.q2);
+      const b3 = document.createElement('button'); b3.className='btn'; b3.textContent='Q3'; b3.onclick=()=>copyText(slip.q3);
+
+      row.appendChild(label);
+      row.appendChild(b1);
+      row.appendChild(b2);
+      row.appendChild(b3);
+      list.appendChild(row);
+    });
+  </script>
+</body>
+</html>
